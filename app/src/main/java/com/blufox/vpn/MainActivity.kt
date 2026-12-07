@@ -97,6 +97,8 @@ class MainActivity : ComponentActivity() {
             if (result.resultCode == RESULT_OK) {
                 startPendingVpn()
             } else {
+                pendingConfigJson = null
+                pendingServerName = ""
                 VpnRuntime.update(VpnStatus.ERROR, message = "اجازه ایجاد VPN داده نشد.")
             }
         }
@@ -141,6 +143,8 @@ class MainActivity : ComponentActivity() {
             putExtra(BluFoxVpnService.EXTRA_CONFIG, config)
             putExtra(BluFoxVpnService.EXTRA_NAME, pendingServerName)
         }
+        pendingConfigJson = null
+        pendingServerName = ""
         ContextCompat.startForegroundService(this, intent)
     }
 
@@ -366,7 +370,7 @@ private fun HomeScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("سرورهای پیشنهادی", fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("فعلاً کانفیگ خودت را وارد کن", color = Muted, fontSize = 11.sp)
+                    Text("فهرست نمونه رایگان؛ دسترسی و امنیت تضمین نمی‌شود", color = Muted, fontSize = 11.sp)
                 }
                 TextButton(onClick = onServers) { Text("همه سرورها") }
             }
